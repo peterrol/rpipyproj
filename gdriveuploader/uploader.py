@@ -21,4 +21,3 @@ APPLICATION_NAME = 'PiFileUploader1'
 flow = client.flow_from_clientsecrets('client_secret.json, SCOPES')
 
 
-
