@@ -3,6 +3,8 @@ import os
 import httplib2
 from apiclient import discovery
 from oauth2client import file, client, tools
+from os import listdir
+from os.path import isfile, join
 
 
 try:
@@ -43,7 +45,7 @@ def get_credentials():
         print('Storing credentials to ' + credential_path)
     return credentials
 
-def upload_files(files):
+def upload_files(files, delete_on_success=False):
     parent_folder_id = '0B6p1BAAz_2ngRVhONVE1aV9pbkE'
     creds = get_credentials()
     http = creds.authorize(httplib2.Http())
@@ -59,17 +61,16 @@ def upload_files(files):
         res = service.files().create(body=metadata, media_body=filename).execute()
         if res:
             print('Uploaded "%s"' % filename)
+            if delete_on_success:
+                os.remove(filename)
 
 
 def check_files():
+    rootpath = "C:\\RaspberryPi\\"
 
-    directory = "C:\\RaspberryPi\\"
-    files = (
-        (directory + '5547758_eea9edfd54_n.jpg', None),
-        (directory + '5673551_01d1ea993e_n.jpg', None)
-    )
+    files = [(join(rootpath, f), None) for f in listdir(rootpath) if isfile(join(rootpath, f))]
 
-    upload_files(files)
+    upload_files(files, True)
 
 
 def get_metadata():
