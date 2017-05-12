@@ -8,6 +8,7 @@ from os import listdir
 from os.path import isfile, join
 
 
+
 # If modifying these scopes, delete your previously saved credentials
 # at ~/.credentials/drive-python-quickstart.json
 SCOPES = 'https://www.googleapis.com/auth/drive.file'
@@ -33,7 +34,7 @@ def get_credentials():
 
     store = file.Storage(credential_path)
     credentials = store.get()
-    flags = ''
+    flags = None
     if not credentials or credentials.invalid:
         flow = client.flow_from_clientsecrets(CLIENT_SECRET_FILE, SCOPES)
         flow.user_agent = APPLICATION_NAME
