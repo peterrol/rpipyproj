@@ -94,7 +94,7 @@ def main():
     if len(sys.argv) > 1:
         upload_root_path = sys.argv[1]
     else:
-        upload_root_path = "C:\\RaspberryPi\\"
+        upload_root_path = ""
 
     #get_metadata()
     check_files(upload_root_path)
