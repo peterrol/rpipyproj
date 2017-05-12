@@ -13,8 +13,8 @@ except ImportError:
 
 # If modifying these scopes, delete your previously saved credentials
 # at ~/.credentials/drive-python-quickstart.json
-#SCOPES = 'https://www.googleapis.com/auth/drive.file'
-SCOPES = 'https://www.googleapis.com/auth/drive.metadata.readonly'
+SCOPES = 'https://www.googleapis.com/auth/drive.file'
+#SCOPES = 'https://www.googleapis.com/auth/drive.metadata.readonly'
 CLIENT_SECRET_FILE = 'client_secret.json'
 APPLICATION_NAME = 'PiFileUploader1'
 
@@ -43,7 +43,36 @@ def get_credentials():
         print('Storing credentials to ' + credential_path)
     return credentials
 
-def main():
+def upload_files(files):
+    parent_folder_id = '0B6p1BAAz_2ngRVhONVE1aV9pbkE'
+    creds = get_credentials()
+    http = creds.authorize(httplib2.Http())
+    service = discovery.build('drive', 'v3', http=http)
+
+    for filename, mime_type in files:
+        metadata = {'name' : filename}
+        metadata['parents'] = [parent_folder_id]
+
+        if mime_type:
+            metadata['mimeType'] = mime_type
+
+        res = service.files().create(body=metadata, media_body=filename).execute()
+        if res:
+            print('Uploaded "%s"' % filename)
+
+
+def check_files():
+
+    directory = "C:\\RaspberryPi\\"
+    files = (
+        (directory + '5547758_eea9edfd54_n.jpg', None),
+        (directory + '5673551_01d1ea993e_n.jpg', None)
+    )
+
+    upload_files(files)
+
+
+def get_metadata():
     """Shows basic usage of the Google Drive API.
 
     Creates a Google Drive API service object and outputs the names and IDs
@@ -62,6 +91,13 @@ def main():
         print('Files:')
         for item in items:
             print('{0} ({1})'.format(item['name'], item['id']))
+
+def main():
+    #get_metadata()
+    check_files()
+
+
+
 
 if __name__ == '__main__':
     main()
