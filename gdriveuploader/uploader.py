@@ -7,11 +7,11 @@ from oauth2client import file, client, tools
 from os import listdir
 from os.path import isfile, join
 
-try:
-    import argparse
-    flags = argparse.ArgumentParser(parents=[tools.argparser]).parse_args()
-except ImportError:
-    flags = None
+import argparse
+
+parser = argparse.ArgumentParser(parents=[tools.argparser])
+parser .add_argument('-s', action="store", dest="source_folder")
+parsed_args = parser.parse_args()
 
 SCOPES = 'https://www.googleapis.com/auth/drive.file'
 CLIENT_SECRET_FILE = 'client_secret.json'
@@ -38,7 +38,7 @@ def get_credentials():
     if not credentials or credentials.invalid:
         flow = client.flow_from_clientsecrets(CLIENT_SECRET_FILE, SCOPES)
         flow.user_agent = APPLICATION_NAME
-        credentials = tools.run_flow(flow, store, flags)
+        credentials = tools.run_flow(flow, store, parsed_args)
         print('Storing credentials to ' + credential_path)
     return credentials
 
@@ -69,7 +69,7 @@ def check_files(rootpath):
 
 def main():
     if len(sys.argv) > 1:
-        upload_root_path = sys.argv[1]
+        upload_root_path = parsed_args.source_folder
     else:
         upload_root_path = ""
 
