@@ -1,0 +1,47 @@
+from picamera.array import PiRGBArray
+from picamera import PiCamera
+import time
+import cv2
+import numpy as np
+
+avgimg = None
+
+# initialize the camera and grab a reference to the raw camera capture
+with PiCamera() as camera:
+    camera.resolution = camera.resolution = (2*1024, 2*768)
+
+    count = 0
+    while(True):
+        rawCapture = PiRGBArray(camera)
+        time.sleep(1)
+
+        camera.capture(rawCapture, format="bgr")
+        image = rawCapture.array
+
+        if avgimg is None:
+            avgimg = image.copy().astype("float")
+            frame_delta = None
+        else:
+            cv2.accumulateWeighted(image, avgimg, 0.3)
+            frame_delta = cv2.absdiff(image, cv2.convertScaleAbs(avgimg))
+      
+  
+        avgmax = np.amax(frame_delta) if frame_delta is not None else 0
+        avgmean =  np.mean(frame_delta) if frame_delta is not None else 0
+
+        if avgmean > 120 or avgmax > 50 or frame_delta is None:
+            count += 1
+            file_name = 'image%03d_max%d_mean%d.jpg' % (count, (avgmax * 100), (avgmean * 100))
+
+            dir_path = '/home/pi/test1/'
+        
+            print('saving: ' + dir_path + file_name)
+            cv2.imwrite(dir_path + file_name, image)
+            rawCapture.truncate(0)
+ 
+            if count > 999:
+               break 
+
+
+
+
