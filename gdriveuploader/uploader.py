@@ -7,12 +7,13 @@ from oauth2client import file, client, tools
 from os import listdir
 from os.path import isfile, join
 
+try:
+    import argparse
+    flags = argparse.ArgumentParser(parents=[tools.argparser]).parse_args()
+except ImportError:
+    flags = None
 
-
-# If modifying these scopes, delete your previously saved credentials
-# at ~/.credentials/drive-python-quickstart.json
 SCOPES = 'https://www.googleapis.com/auth/drive.file'
-#SCOPES = 'https://www.googleapis.com/auth/drive.metadata.readonly'
 CLIENT_SECRET_FILE = 'client_secret.json'
 APPLICATION_NAME = 'PiFileUploader1'
 
@@ -34,7 +35,6 @@ def get_credentials():
 
     store = file.Storage(credential_path)
     credentials = store.get()
-    flags = None
     if not credentials or credentials.invalid:
         flow = client.flow_from_clientsecrets(CLIENT_SECRET_FILE, SCOPES)
         flow.user_agent = APPLICATION_NAME
@@ -64,31 +64,8 @@ def upload_files(files, delete_on_success=False):
 
 
 def check_files(rootpath):
-
     files = [(join(rootpath, f), None) for f in listdir(rootpath) if isfile(join(rootpath, f))]
-
     upload_files(files, True)
-
-
-def get_metadata():
-    """Shows basic usage of the Google Drive API.
-
-    Creates a Google Drive API service object and outputs the names and IDs
-    for up to 10 files.
-    """
-    credentials = get_credentials()
-    http = credentials.authorize(httplib2.Http())
-    service = discovery.build('drive', 'v3', http=http)
-
-    results = service.files().list(
-        pageSize=10,fields="nextPageToken, files(id, name)").execute()
-    items = results.get('files', [])
-    if not items:
-        print('No files found.')
-    else:
-        print('Files:')
-        for item in items:
-            print('{0} ({1})'.format(item['name'], item['id']))
 
 def main():
     if len(sys.argv) > 1:
