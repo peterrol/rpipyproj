@@ -50,7 +50,7 @@ def upload_files(files, delete_on_success=False):
     service = discovery.build('drive', 'v3', http=http)
 
     for filename, mime_type in files:
-        metadata = {'name' : filename}
+        metadata = {'name' : os.path.split(filename)[-1]}
         metadata['parents'] = [parent_folder_id]
 
         if mime_type:

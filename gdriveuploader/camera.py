@@ -1,6 +1,7 @@
 from picamera.array import PiRGBArray
 from picamera import PiCamera
 import time
+import datetime
 import cv2
 import numpy as np
 
@@ -22,16 +23,17 @@ with PiCamera() as camera:
             avgimg = image.copy().astype("float")
             frame_delta = None
         else:
-            cv2.accumulateWeighted(image, avgimg, 0.3)
+            cv2.accumulateWeighted(image, avgimg, 0.4)
             frame_delta = cv2.absdiff(image, cv2.convertScaleAbs(avgimg))
       
   
         avgmax = np.amax(frame_delta) if frame_delta is not None else 0
         avgmean =  np.mean(frame_delta) if frame_delta is not None else 0
 
-        if avgmean > 120 or avgmax > 50 or frame_delta is None:
+        if avgmean > 120 or avgmax > 80 or frame_delta is None:
             count += 1
-            file_name = 'image%03d_max%d_mean%d.jpg' % (count, (avgmax * 100), (avgmean * 100))
+            datestring = datetime.datetime.now().strftime('%Y%m%d%H%M%S')
+            file_name = 'image%s_max%d_mean%d.jpg' % (datestring, avgmax, (avgmean * 100))
 
             dir_path = '/home/pi/test1/'
         
