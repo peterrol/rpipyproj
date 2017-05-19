@@ -30,7 +30,7 @@ with PiCamera() as camera:
         avgmax = np.amax(frame_delta) if frame_delta is not None else 0
         avgmean =  np.mean(frame_delta) if frame_delta is not None else 0
 
-        if avgmean > 120 or avgmax > 80 or frame_delta is None:
+        if avgmean > 130 or avgmax > 100 or frame_delta is None:
             count += 1
             datestring = datetime.datetime.now().strftime('%Y%m%d%H%M%S')
             file_name = 'image%s_max%d_mean%d.jpg' % (datestring, avgmax, (avgmean * 100))
@@ -43,6 +43,7 @@ with PiCamera() as camera:
  
             if count > 999:
                break 
+
 
 
 
