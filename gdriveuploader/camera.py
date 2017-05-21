@@ -22,13 +22,14 @@ with PiCamera() as camera:
         if avgimg is None:
             avgimg = image.copy().astype("float")
             frame_delta = None
+            sorted_delta = None
         else:
             cv2.accumulateWeighted(image, avgimg, 0.4)
             frame_delta = cv2.absdiff(image, cv2.convertScaleAbs(avgimg))
             sorted_delta = np.sort(frame_delta.flatten())     
   
         #avgmax = np.amax(frame_delta) if frame_delta is not None else 0
-        avgmax = np.mean(sorted_delta[-16,-1])
+        avgmax = np.mean(sorted_delta[-16,-1]) if sorted_delta is not None else 0
         avgmean =  np.mean(frame_delta) if frame_delta is not None else 0
 
         if avgmax > 100 and avgmean > 50 or frame_delta is None:
