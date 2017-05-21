@@ -29,7 +29,7 @@ with PiCamera() as camera:
             sorted_delta = np.sort(frame_delta.flatten())     
   
         #avgmax = np.amax(frame_delta) if frame_delta is not None else 0
-        avgmax = np.mean(sorted_delta[-16,-1]) if sorted_delta is not None else 0
+        avgmax = np.mean(sorted_delta[-16:-1]) if sorted_delta is not None else 0
         avgmean =  np.mean(frame_delta) if frame_delta is not None else 0
 
         if avgmax > 100 and avgmean > 50 or frame_delta is None:
