@@ -28,10 +28,10 @@ with PiCamera() as camera:
             sorted_delta = np.sort(frame_delta.flatten())     
   
         #avgmax = np.amax(frame_delta) if frame_delta is not None else 0
-        avgmax = np.mean(sorted_delta[-31,-1])
+        avgmax = np.mean(sorted_delta[-16,-1])
         avgmean =  np.mean(frame_delta) if frame_delta is not None else 0
 
-        if avgmean > 130 or avgmax > 100 or frame_delta is None:
+        if avgmax > 100 and avgmean > 50 or frame_delta is None:
             count += 1
             datestring = datetime.datetime.now().strftime('%Y%m%d%H%M%S')
             file_name = 'image%s_mx%d_mn%d.jpg' % (datestring, avgmax, (avgmean * 100))
