@@ -32,10 +32,10 @@ with PiCamera() as camera:
         avgmax = np.mean(sorted_delta[-6:-1]) if sorted_delta is not None else 0
         avgmean =  np.mean(frame_delta) if frame_delta is not None else 0
 
-        if avgmax > 100 and avgmean > 50 or frame_delta is None:
+        if avgmax > 100 and avgmean > 1 or frame_delta is None:
             count += 1
             datestring = datetime.datetime.now().strftime('%Y%m%d%H%M%S')
-            file_name = 'image%s_mx%d_mn%d.jpg' % (datestring, avgmax, (avgmean * 100))
+            file_name = 'image%s_max%d_mn%d.jpg' % (datestring, avgmax, (avgmean * 100))
 
             dir_path = '/home/pi/test1/'
         
@@ -43,7 +43,7 @@ with PiCamera() as camera:
             cv2.imwrite(dir_path + file_name, image)
             rawCapture.truncate(0)
  
-            if count > 999:
+            if count > 25:
                break 
 
 
