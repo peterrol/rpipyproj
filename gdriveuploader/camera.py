@@ -27,8 +27,14 @@ with PiCamera() as camera:
             cv2.accumulateWeighted(image, avgimg, 0.4)
             frame_delta = cv2.absdiff(image, cv2.convertScaleAbs(avgimg))
             sorted_delta = np.sort(frame_delta.flatten())     
-  
-        #avgmax = np.amax(frame_delta) if frame_delta is not None else 0
+
+        # Don't save images on weekends and only between 05-13 weekdays
+        #
+        tm = time.localtime()
+        if tm.tm_wday > 4 or not (5 < tm.tm_hour < 13):
+            time.sleep(60)
+            continue
+
         avgmax = np.mean(sorted_delta[-6:-1]) if sorted_delta is not None else 0
         avgmean =  np.mean(frame_delta) if frame_delta is not None else 0
 
@@ -37,7 +43,7 @@ with PiCamera() as camera:
             datestring = datetime.datetime.now().strftime('%Y%m%d%H%M%S')
             file_name = 'image%s_max%d_mn%d.jpg' % (datestring, avgmax, (avgmean * 100))
 
-            dir_path = '/home/pi/test1/'
+            dir_path = '/dev/shm/test1'
         
             print('saving: ' + dir_path + file_name)
             cv2.imwrite(dir_path + file_name, image)
