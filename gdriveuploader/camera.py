@@ -31,7 +31,7 @@ with PiCamera() as camera:
         # Don't save images on weekends and only between 05-13 weekdays
         #
         tm = time.localtime()
-        if tm.tm_wday > 4 or not (5 < tm.tm_hour < 13):
+        if tm.tm_wday > 4 or not (9 < tm.tm_hour < 12):
             time.sleep(60)
             continue
 
@@ -43,7 +43,7 @@ with PiCamera() as camera:
             datestring = datetime.datetime.now().strftime('%Y%m%d%H%M%S')
             file_name = 'image%s_max%d_mn%d.jpg' % (datestring, avgmax, (avgmean * 100))
 
-            dir_path = '/dev/shm/test1'
+            dir_path = '/dev/shm/test1/'
         
             print('saving: ' + dir_path + file_name)
             cv2.imwrite(dir_path + file_name, image)
