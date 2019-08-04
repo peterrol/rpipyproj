@@ -16,7 +16,7 @@ def read_hb1750(bus):
     return (d[0] << 8) + d[1]
 
 
-def setup_bmp280():
+def setup_bmp280(bus):
     pass
 
 
@@ -31,19 +31,36 @@ def read_bmp280(bus):
     return ((p[0] << 8) + p[1], (t[0] << 8) + t[1]) 
 
 
-def setup():
+def setup_mcu6050(bus):
+    bus.write_i2c_block_data(0x68,0x6b,[0x20]) 
+
+def prepare_read_mcu6050(bus):
     pass
+
+def read_mcu6050(bus):
+    return bus.read_i2c_block_data(0x68, 0x41, 2)
+
+
+def setup():
+    setup_hb1750(bus)
+    setup_bmp280(bus)
+    setup_mcu6050(bus)
+
 
 def prepare_read(bus):
     prepare_read_hb1750(bus)
     prepare_read_bmp280(bus)
+    prepare_read_mcu6050(bus)
+
 
 def read(bus):
     lx = read_hb1750(bus)
     lx = lx * 10/12
-#    print('hb1750 %s' % lx)
+    print('hb1750 %s' % lx)
     t = read_bmp280(bus)
     print (t)
+    t2 = read_mcu6050(bus)
+    print(t2)
 
 def one_reading():
     prepare_read(bus)
