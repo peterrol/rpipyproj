@@ -14,6 +14,7 @@ translateFieldNames = {'yellow': 'field1', 'black' : 'field2' }
 def on_connect(client, userdata, flags, rc):
         print("Connected with result code "+str(rc))
         client.subscribe("catalina/temp/#")
+
         
 def on_message(client, userdata, msg):
         tot = msg.topic+" "+str(msg.payload)
@@ -21,13 +22,11 @@ def on_message(client, userdata, msg):
         m = re.match(r"catalina\/temp\/(\w+)\/(\w+)\s+b\'([\d.]+)\'", tot)
         if m != None:
             add_reading(m.group(1), m.group(2), m.group(3))
-            #print(m.group(1))
-            #print(m.group(2))
-            #print(m.group(3))
-            
-            
+
+
 def add_reading(sensorgroup: str, sensorid: str, sensorvalue: str) -> None:
     readings[sensorgroup].append(float(sensorvalue))
+
 
 def collect_readings():
     sums = {}
@@ -37,9 +36,11 @@ def collect_readings():
         readings[key] = [mv]
     
     for key in sums.keys():
-        ThingSpeakPARAMS[translateFieldNames[key]] = sums[key]
+        ThingSpeakPARAMS[translateFieldNames[key]] = str(sums[key])
 
-    requests.get(url = ThingSpeakURL, params = ThingSpeakPARAMS)
+    resp = requests.get(url = ThingSpeakURL, params = ThingSpeakPARAMS)
+    print(resp.url)
+    print(f"status = {resp.status_code} ")
     
 
 
