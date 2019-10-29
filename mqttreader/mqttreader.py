@@ -7,19 +7,19 @@ from statistics import mean
 from collections import defaultdict
 
 ThingSpeakURL = 'https://api.thingspeak.com/update'
-ThingSpeakPARAMS = {'api_key':'LEUI845CYX2T0BL1', 'field1': '', 'field2': ''}
+ThingSpeakPARAMS = {'api_key':'EL566S22HNRBYFVV', 'field1': '', 'field2': '', 'field3': '' }
 
-translateFieldNames = {'yellow': 'field1', 'black' : 'field2' }
+translateFieldNames = {'green': 'field1', 'blue' : 'field2', 'black' : 'field3', 'white' : 'field4' }
 
 def on_connect(client, userdata, flags, rc):
         print("Connected with result code "+str(rc))
-        client.subscribe("catalina/temp/#")
+        client.subscribe("vm/temp/#")
 
         
 def on_message(client, userdata, msg):
         tot = msg.topic+" "+str(msg.payload)
         print(tot)
-        m = re.match(r"catalina\/temp\/(\w+)\/(\w+)\s+b\'([\d.]+)\'", tot)
+        m = re.match(r"vm\/temp\/(\w+)\/(\w+)\s+b\'([\d.]+)\'", tot)
         if m != None:
             add_reading(m.group(1), m.group(2), m.group(3))
 
@@ -50,7 +50,7 @@ client = mqtt.Client()
 client.on_connect = on_connect
 client.on_message = on_message
 
-client.connect("192.168.1.123", 1883, 60)
+client.connect("192.168.1.117", 1883, 60)
 #client.loop_forever()
 client.loop_start()
 while True:
