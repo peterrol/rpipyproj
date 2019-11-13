@@ -32,7 +32,7 @@ def collect_readings():
     sums = {}
     for key, value in readings.items():
         mv = mean(value)
-        sums[key] = mv
+        sums[key] = mv if len(value) > 1 else ''
         readings[key] = [mv]
     
     for key in sums.keys():
@@ -41,7 +41,11 @@ def collect_readings():
     resp = requests.get(url = ThingSpeakURL, params = ThingSpeakPARAMS)
     print(resp.url)
     print(f"status = {resp.status_code} ")
+
     
+def broadcast_readings(client):
+    for key, value in readings.items():
+        client.publish(f"vm/broadcast/temp/{key}",str(value[0]))
 
 
 readings = defaultdict(lambda: [])
@@ -54,6 +58,7 @@ client.connect("192.168.1.117", 1883, 60)
 #client.loop_forever()
 client.loop_start()
 while True:
-    time.sleep(600)
+    time.sleep(60)
     collect_readings()
+    broadcast_readings(client)
 
