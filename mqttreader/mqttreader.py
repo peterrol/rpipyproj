@@ -58,7 +58,7 @@ client.connect("192.168.1.117", 1883, 60)
 #client.loop_forever()
 client.loop_start()
 while True:
-    time.sleep(60)
+    time.sleep(600)
     collect_readings()
     broadcast_readings(client)
 
