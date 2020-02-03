@@ -25,7 +25,8 @@ def on_message(client, userdata, msg):
 
 
 def add_reading(sensorgroup: str, sensorid: str, sensorvalue: str) -> None:
-    readings[sensorgroup].append(float(sensorvalue))
+    if '_' not in sensorid:
+        readings[sensorgroup].append(float(sensorvalue))
 
 
 def collect_readings():
