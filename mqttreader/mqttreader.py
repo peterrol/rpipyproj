@@ -39,9 +39,13 @@ def collect_readings():
     for key in sums.keys():
         ThingSpeakPARAMS[translateFieldNames[key]] = str(sums[key])
 
-    resp = requests.get(url = ThingSpeakURL, params = ThingSpeakPARAMS)
-    print(resp.url)
-    print(f"status = {resp.status_code} ")
+    try:
+        resp = requests.get(url = ThingSpeakURL, params = ThingSpeakPARAMS)
+        print(resp.url)
+        print(f"status = {resp.status_code} ")
+    except:
+        print("exception: requests.get => ", sys.exc_info()[0])
+
 
     
 def broadcast_readings(client):
